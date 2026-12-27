@@ -4,24 +4,29 @@ import Search from '../search';
 export default function Weather(){
     const [search,setsearch] = useState('');
     const[loading,setloading] = useState(false);
-    const[weatherData,setweatherData] = useState('')
+    const[weatherData,setweatherData] = useState(null)
+    const[error,seterror] = useState('')
 
 async function fetchWeatherData(param){
+    if(!param.trim()) return;
     setloading(true);
+    seterror('');
     try{
-        const response = await fetch(`https://api.openweathermap.org/data/2.5/weather?q=${param}&appid=e248b1d6c2dbd2510762e0677d1f3994`);
-
-        const data = await response.json()
-        console.log(data)
-        if(data){
-            setweatherData(data);
-            setloading(false);
+        const response = await fetch(`https://api.openweathermap.org/data/2.5/weather?q=${encodeURIComponent(param.trim())}&units=metric&appid=e248b1d6c2dbd2510762e0677d1f3994`);
+        const data = await response.json();
+        if(!response.ok){
+            setweatherData(null);
+            seterror(data.message);
+            return;
         }
-
+        setweatherData(data);
     }
     catch(e){
-         setloading(false);
-        console.log(e)
+        setweatherData(null);
+        seterror(e.message);
+    }
+    finally{
+        setloading(false);
     }
 }
 function handleSearch(){
@@ -47,7 +52,9 @@ useEffect(()=>{
              handleSearch={handleSearch}
              />
              {
-                loading ? <div className='loading'>Loading...</div> : 
+                loading ? <div className='loading'>Loading...</div> :
+                error ? <p className='description'>Error: {error}</p> :
+                !weatherData ? null :
                 <div>
                     <div className='city-name'>
                         <h2>{weatherData?.name},<span> {weatherData?.sys?.country}</span></h2> 
