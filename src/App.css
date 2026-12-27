@@ -1,98 +1,103 @@
-.body{
-  padding: 0;
-  margin: 0;
+*,
+*::before,
+*::after {
   box-sizing: border-box;
+}
+
+body {
+  margin: 0;
   font-family: sans-serif;
 }
-.App{
-  text-align: center;
-  margin: 50px auto 0px;
-  background-color: rgb(219, 202, 181);
+
+.App {
   width: 90%;
   max-width: 700px;
-  border-radius: 11px;
-  height: 460px;
+  min-height: 460px;
+  margin: 50px auto;
   padding: 20px 15px;
-
+  border-radius: 11px;
+  background-color: rgb(219, 202, 181);
+  text-align: center;
 }
-.search-engine{
-  width: 100%;
+
+.search-engine {
   display: flex;
-  justify-content: space-around;
-  align-items: center;
-  margin-top: 10px;
-  margin-bottom: 28px;
-
+  gap: 12px;
+  margin: 10px 0 28px;
 }
-.search-engine input{
-  width: 70%;
-  height: 35px;
+
+.search-engine input {
+  flex: 1;
+  min-width: 0;
+  height: 40px;
+  padding: 2px 12px;
   border: 1px solid;
   border-radius: 9px;
-  padding: 2px 12px;
-  font-size: 17px;
-  outline: none;
   background-color: rgb(251, 247, 241);
   color: rgb(113, 67, 67);
+  font-size: 17px;
 }
-.search-engine button{
+
+.search-engine button {
+  padding: 9px 12px;
   border: none;
   border-radius: 9px;
-  background-color:rgb(113, 67, 67);
+  background-color: rgb(113, 67, 67);
   color: rgb(251, 247, 241);
-  outline: none;
-  cursor: pointer;
   font-size: 18px;
-  padding: 9px 12px;
-
+  cursor: pointer;
 }
-.city-name{
+
+.loading {
+  margin-top: 80px;
+  font-size: 55px;
+  font-weight: bold;
+}
+
+.error {
+  color: rgb(140, 30, 30);
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.city-name {
   margin-bottom: 10px;
 }
-.loading{
-  font-size: 55px;
-  font-weight: bolder;
-  margin-top: 80px;
-}
-.data{
+
+.date {
   font-size: 18px;
+  font-style: italic;
   font-weight: 500;
-font-style: italic  ;
 }
-.temp{
+
+.temp {
   display: flex;
-  font-size: 50px;
-  margin-top: 20px;
-  margin-bottom: 0px;
-  color: black;
-  font-weight: bold;
   justify-content: center;
-
-}
-
-.deg{
-  font-size: 29px;
+  align-items: flex-start;
   margin-top: 20px;
+  color: black;
+  font-size: 50px;
+  font-weight: bold;
 }
-.description{
+
+.deg {
+  font-size: 29px;
+}
+
+.description {
+  margin: 0 0 20px;
   font-size: 22px;
   font-weight: 500;
-  margin-top:0px;
-   margin-bottom:20px;
+  text-transform: capitalize;
 }
-.weather-info{
+
+.weather-info {
   display: flex;
   justify-content: space-evenly;
-  align-items: center;
-  margin-top: 20px;
-  padding: 0px 20px;
-  text-align: center;
   font-size: 22px;
   font-weight: bold;
-
 }
-.column{
-  display: flex;
-  align-items: center;
-  line-height: 1px;
+
+.weather-info p {
+  margin: 4px 0;
 }
