@@ -55,7 +55,7 @@ useEffect(()=>{
                 <div className='data'>
                     <span>{getCurrentData()}</span>
                 </div>
-                <div className='temp'>{weatherData?.main?.temp}<p className='deg'>°C</p></div>
+                <div className='temp'>{(weatherData?.main?.temp - 273.15).toFixed(1)}<p className='deg'>°C</p></div>
                 <p className='description'>
                     {weatherData && weatherData.weather &&   weatherData.weather[0]?weatherData.weather[0].description: ''}
                 </p>
